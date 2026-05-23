@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gil Autoshop | Laminado, Pintura y Restauración</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'gil-blue': '#1D4ED8', /* Azul Automotriz */
+                        'gil-dark': '#1A1A1A',
+                        'gil-gray': '#333333'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados adicionales */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('portada.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Controles personalizados para el slider de Antes/Después */
+        .before-after-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .slider-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: white;
+            transform: translateX(-50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .slider-control {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1D4ED8;
+            z-index: 20;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            cursor: ew-resize; /* Cursor de arrastre horizontal */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar (Sticky) -->
+    <nav class="fixed w-full z-50 bg-gil-dark text-white shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="relative flex flex-col items-center justify-center group py-1">
+                        <!-- Rombo -->
+                        <div class="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 border-[1.5px] border-[#F6BE00] rotate-45 opacity-80 group-hover:scale-110 transition-transform duration-300"></div>
+                        <!-- Texto GIL -->
+                        <span class="block text-[#F6BE00] font-black text-4xl leading-none tracking-[2px] z-10 drop-shadow-md ml-[2px]" style="font-family: Impact, sans-serif; transform: scaleY(1.1);">GIL</span>
+                        <!-- Texto AUTOSHOP con efecto Glow -->
+                        <span class="block text-white font-bold text-[0.65rem] tracking-[0.25em] z-10 mt-[0.35rem]" style="text-shadow: 0 0 8px #ffffff, 0 0 15px #F6BE00;">AUTOSHOP</span>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#servicios" class="hover:text-gil-blue transition-colors text-sm font-semibold uppercase">Servicios</a>
+                    <a href="#galeria" class="hover:text-gil-blue transition-colors text-sm font-semibold uppercase">Galería</a>
+                    <a href="#ubicacion" class="hover:text-gil-blue transition-colors text-sm font-semibold uppercase">Ubicación</a>
+                    <!-- Botón WhatsApp Navbar -->
+                    <a href="https://wa.me/523311533642?text=Hola,%20me%20gustaría%20cotizar%20una%20reparación." target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-bold transition flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-lg"></i> Cotizar
+                    </a>
+                </div>
+
+                <!-- Botón Menú Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gil-blue focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gil-gray absolute w-full left-0 top-16 shadow-xl">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 flex flex-col">
+                <a href="#servicios" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-gil-dark">Servicios</a>
+                <a href="#galeria" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-gil-dark">Galería de Trabajos</a>
+                <a href="#ubicacion" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-gil-dark">Encuéntranos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg h-[85vh] md:h-screen flex items-center justify-center pt-16 relative">
+        <div class="text-center px-4 max-w-4xl z-10">
+            <span class="text-gil-blue font-bold uppercase tracking-widest text-sm md:text-base mb-2 block">Especialistas en Detallado Automotriz</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6 text-shadow-md">
+                DEVOLVEMOS LA VIDA <br class="hidden md:block">A TU VEHÍCULO
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                Expertos en laminado, pintura, reparación de choques y restauración completa de autos clásicos y modernos.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <!-- Llamado a la acción principal: WhatsApp -->
+                <a href="https://wa.me/523311533642?text=Hola,%20me%20gustaría%20agendar%20una%20revisión%20para%20mi%20auto." target="_blank" 
+                   class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 flex items-center justify-center gap-2 text-lg">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    Envíanos un WhatsApp
+                </a>
+                <a href="#galeria" class="bg-transparent border-2 border-white hover:bg-white hover:text-gil-dark text-white font-bold py-4 px-8 rounded-full transition flex items-center justify-center text-lg">
+                    Ver Trabajos
+                </a>
+            </div>
+        </div>
+        
+        <!-- Forma decorativa inferior -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-12 md:h-24" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.15,192,108.5,236.43,98.15,279.46,78.53,321.39,56.44Z" class="fill-gray-50"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black text-gil-dark mb-4">NUESTROS SERVICIOS</h2>
+                <div class="w-24 h-1 bg-gil-blue mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Ofrecemos soluciones integrales para que tu auto luzca como recién salido de la agencia.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-blue-50 text-gil-blue rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:bg-gil-blue group-hover:text-white transition-colors">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gil-dark mb-3">Laminado y Enderezado</h3>
+                    <p class="text-gray-600">Reparación profunda de carrocería, enderezado de chasis y eliminación de abolladuras tras colisiones.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-blue-50 text-gil-blue rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:bg-gil-blue group-hover:text-white transition-colors">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gil-dark mb-3">Pintura Automotriz</h3>
+                    <p class="text-gray-600">Igualación perfecta de color por computadora, pintura general o por piezas con acabados premium.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-blue-50 text-gil-blue rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:bg-gil-blue group-hover:text-white transition-colors">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gil-dark mb-3">Reparación de Choques</h3>
+                    <p class="text-gray-600">Gestión de daños mayores, reemplazo de autopartes, cuadre de puertas y facias.</p>
+                </div>
+                <!-- Servicio 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-blue-50 text-gil-blue rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:bg-gil-blue group-hover:text-white transition-colors">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gil-dark mb-3">Restauraciones</h3>
+                    <p class="text-gray-600">Proyectos completos para revivir autos clásicos. Tratamiento anticorrosivo y detallado exhaustivo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Galería Antes/Después -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black text-gil-dark mb-4">LA MAGIA DEL ANTES Y DESPUÉS</h2>
+                <div class="w-24 h-1 bg-gil-blue mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Desliza la barra en las imágenes para ver la transformación de nuestros trabajos.</p>
+            </div>
+
+            <!-- Contenedor de Casos -->
+            <div class="space-y-16">
+                
+                <!-- Caso 1: Choque Fuerte -->
+                <div class="flex flex-col md:flex-row gap-8 items-center bg-gray-50 rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100">
+                    <div class="w-full md:w-1/2">
+                        <!-- Componente de Comparación -->
+                        <div class="before-after-slider h-[250px] sm:h-[350px] md:h-[450px]" id="slider1">
+                            <!-- Imagen Antes (Fondo) -->
+                            <img src="9.jpg" alt="Auto Chocado Antes" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+                            
+                            <!-- Imagen Después (Recortada con clip-path) -->
+                            <img src="2.jpg" alt="Auto Reparado Después" class="img-after absolute inset-0 w-full h-full object-cover pointer-events-none select-none" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+                            
+                            <!-- Línea divisora -->
+                            <div class="slider-divider" id="divider1" style="left: 50%;"></div>
+
+                            <!-- Control Deslizador -->
+                            <div class="slider-control" id="control1" style="left: 50%;">
+                                <i class="fas fa-arrows-alt-h"></i>
+                            </div>
+                            
+                            <!-- Etiquetas Antes/Después -->
+                            <div class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded z-30 opacity-80 pointer-events-none">ANTES</div>
+                            <div class="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded z-30 opacity-80 pointer-events-none">DESPUÉS</div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-gil-blue font-bold text-sm tracking-wider uppercase">Caso 01: Impacto Frontal</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gil-dark mt-2 mb-4">Reparación Mayor y Cuadre</h3>
+                        <p class="text-gray-600 mb-6">El vehículo llegó con daños severos en el cofre, facia y faros tras una colisión. Se realizó enderezado de marco radiador, sustitución de piezas, preparación de la superficie e igualado de color tricapa original.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-700"><i class="fas fa-check-circle text-green-500 mr-2"></i> Enderezado de chasis</li>
+                            <li class="flex items-center text-sm text-gray-700"><i class="fas fa-check-circle text-green-500 mr-2"></i> Cambio de piezas</li>
+                            <li class="flex items-center text-sm text-gray-700"><i class="fas fa-check-circle text-green-500 mr-2"></i> Pintura General</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 2: Restauración -->
+                <div class="flex flex-col md:flex-row-reverse gap-8 items-center bg-gray-50 rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100">
+                    <div class="w-full md:w-1/2">
+                        <!-- Componente de Comparación 2 -->
+                        <div class="before-after-slider h-[250px] sm:h-[350px] md:h-[450px]" id="slider2">
+                            <!-- Imagen Antes (Fondo) -->
+                            <img src="c_despues.jpg" alt="Auto Clásico Antes" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+                            
+                            <!-- Imagen Después (Recortada con clip-path) -->
+                            <img src="c_antes.jpg" alt="Auto Clásico Restaurado" class="img-after absolute inset-0 w-full h-full object-cover pointer-events-none select-none" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+                            
+                            <!-- Línea divisora -->
+                            <div class="slider-divider" id="divider2" style="left: 50%;"></div>
+
+                            <!-- Control Deslizador -->
+                            <div class="slider-control" id="control2" style="left: 50%;">
+                                <i class="fas fa-arrows-alt-h"></i>
+                            </div>
+                             <div class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded z-30 opacity-80 pointer-events-none">ANTES</div>
+                            <div class="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded z-30 opacity-80 pointer-events-none">DESPUÉS</div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-gil-blue font-bold text-sm tracking-wider uppercase">Caso 02: Clásico</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gil-dark mt-2 mb-4">Restauración Completa</h3>
+                        <p class="text-gray-600 mb-6">Un proyecto de pasión. Llegó con óxido profundo y pintura quemada por el sol. Pelamos hasta la lámina, aplicamos tratamiento anticorrosivo, fondeado epóxico y finalizamos con un baño de color personalizado con acabado espejo.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-sm text-gray-700"><i class="fas fa-check-circle text-green-500 mr-2"></i> Remoción de óxido</li>
+                            <li class="flex items-center text-sm text-gray-700"><i class="fas fa-check-circle text-green-500 mr-2"></i> Fondeado Epóxico</li>
+                            <li class="flex items-center text-sm text-gray-700"><i class="fas fa-check-circle text-green-500 mr-2"></i> Pulido y Encerado (Acabado Espejo)</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                 <p class="text-gray-500 mb-4 italic">¿Tu auto necesita arreglo?</p>
+                 <a href="https://wa.me/523311533642?text=Hola,%20vi%20la%20galería%20en%20su%20página%20y%20quiero%20mandarles%20fotos%20de%20mi%20coche%20para%20cotizar." target="_blank" 
+                   class="inline-block bg-gil-dark hover:bg-black text-white font-bold py-3 px-8 rounded-full transition shadow-md">
+                    <i class="fas fa-camera mr-2"></i> Mandar fotos por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="bg-gil-blue py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col md:flex-row items-center justify-between">
+            <div class="text-white text-left mb-6 md:mb-0 md:w-2/3">
+                <h2 class="text-2xl md:text-4xl font-black mb-2">¿Tuviste un percance o quieres renovar el color?</h2>
+                <p class="text-blue-100 text-lg">Mándanos fotos por WhatsApp y te damos un presupuesto aproximado sin compromiso.</p>
+            </div>
+            <div class="md:w-1/3 flex justify-end">
+                 <a href="https://wa.me/523311533642" target="_blank" class="bg-white text-gil-blue hover:bg-gray-100 font-black py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 flex items-center justify-center gap-2 text-xl w-full sm:w-auto">
+                    <i class="fab fa-whatsapp text-3xl text-green-500"></i>
+                    Cotizar Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black text-gil-dark mb-4">VISÍTANOS EN EL TALLER</h2>
+                <div class="w-24 h-1 bg-gil-blue mx-auto mb-6"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row border border-gray-100">
+                <!-- Info de Contacto -->
+                <div class="p-8 md:p-12 md:w-1/3 bg-gil-dark text-white flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-map-marker-alt text-gil-blue mr-3"></i> Nuestra Ubicación</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-gray-400 text-sm uppercase tracking-wider mb-1">Dirección</p>
+                            <p class="font-medium text-lg">Siderúrgica 1591<br>Colonia Lázaro Cárdenas<br>Guadalajara, Jalisco. C.P. 44490</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-gray-400 text-sm uppercase tracking-wider mb-1">Horario</p>
+                            <p class="font-medium">Lunes a Viernes: 7:00 AM - 4:00 PM<br>Sábados: 9:00 AM - 2:00 PM</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-gray-400 text-sm uppercase tracking-wider mb-1">Contacto Directo</p>
+                            <a href="tel:+5213300000000" class="block font-bold text-xl hover:text-gil-blue transition">📞 (33) 0000-0000</a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-8 border-t border-gray-700">
+                        <a href="https://maps.app.goo.gl/RbydPhehZbW62C62A" target="_blank" class="block w-full bg-transparent border border-white hover:bg-white hover:text-gil-dark text-center py-3 rounded-lg font-bold transition">
+                            Abrir en Google Maps <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mapa Incrustado -->
+                <div class="md:w-2/3 h-96 md:h-auto min-h-[400px] w-full">
+                    <!-- Sustituir el src con el enlace de incrustación real de Google Maps -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d392.4942935536113!2d-103.32515686542462!3d20.626571984259773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b25a1e34603d%3A0x992386b4897c1996!2sGil&#39;s%20Auto%20shop!5e0!3m2!1ses!2smx!4v1779574206754!5m2!1ses!2smx" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                <a href="#" class="relative flex flex-col items-center justify-center group mb-4">
+                    <!-- Rombo -->
+                    <div class="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 border-[1.5px] border-[#F6BE00] rotate-45 opacity-80 group-hover:scale-110 transition-transform duration-300"></div>
+                    <!-- Texto GIL -->
+                    <span class="block text-[#F6BE00] font-black text-4xl leading-none tracking-[2px] z-10 drop-shadow-md ml-[2px]" style="font-family: Impact, sans-serif; transform: scaleY(1.1);">GIL</span>
+                    <!-- Texto AUTOSHOP con efecto Glow -->
+                    <span class="block text-white font-bold text-[0.65rem] tracking-[0.25em] z-10 mt-[0.35rem]" style="text-shadow: 0 0 8px #ffffff, 0 0 15px #F6BE00;">AUTOSHOP</span>
+                </a>
+                <p class="text-sm">Expertos devolviendo el brillo a tu vehículo.</p>
+            </div>
+            
+            <div class="flex space-x-6">
+                <!-- Redes Sociales -->
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gil-blue hover:text-white transition-colors">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gil-blue hover:text-white transition-colors">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gil-blue hover:text-white transition-colors">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-gray-800 text-center text-sm">
+            &copy; 2026 Gil Autoshop. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- JavaScript para interactividad -->
+    <script>
+        // Lógica para el menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Efecto Navbar al hacer scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-lg', 'bg-opacity-95');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-opacity-95');
+            }
+        });
+
+        // Lógica para los Sliders de Antes/Después
+        function initBeforeAfterSlider(sliderId, controlId, dividerId) {
+            const slider = document.getElementById(sliderId);
+            const control = document.getElementById(controlId);
+            const divider = document.getElementById(dividerId);
+            const imgAfter = slider.querySelector('.img-after');
+            
+            let isDragging = false;
+
+            // Función para mover el control y recortar la imagen
+            function moveSlider(clientX) {
+                // Obtener coordenadas relativas al contenedor
+                const sliderRect = slider.getBoundingClientRect();
+                
+                // Calcular porcentaje de posición (0 a 100%)
+                let xPercentage = ((clientX - sliderRect.left) / sliderRect.width) * 100;
+                
+                // Limitar para que no salga del contenedor
+                xPercentage = Math.max(0, Math.min(xPercentage, 100));
+
+                // Aplicar recorte (clip-path) a la imagen "Después"
+                imgAfter.style.clipPath = `polygon(0 0, ${xPercentage}% 0, ${xPercentage}% 100%, 0 100%)`;
+                
+                // Aplicar posición al control circular y a la línea divisora
+                control.style.left = xPercentage + '%';
+                divider.style.left = xPercentage + '%';
+            }
+
+            // Eventos para Mouse
+            control.addEventListener('mousedown', () => isDragging = true);
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                moveSlider(e.clientX);
+            });
+
+            // Eventos para Touch (Móviles)
+            control.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                // Prevenir scroll en móviles al tocar el control
+                e.preventDefault(); 
+            }, {passive: false});
+            window.addEventListener('touchend', () => isDragging = false);
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                moveSlider(e.touches[0].clientX);
+            }, {passive: false});
+
+            // Permitir hacer clic en cualquier parte del contenedor para mover la barra
+            slider.addEventListener('click', (e) => {
+                moveSlider(e.clientX);
+            });
+        }
+
+        // Inicializar los sliders
+        window.addEventListener('DOMContentLoaded', () => {
+            initBeforeAfterSlider('slider1', 'control1', 'divider1');
+            initBeforeAfterSlider('slider2', 'control2', 'divider2');
+        });
+
+    </script>
+</body>
+</html>
